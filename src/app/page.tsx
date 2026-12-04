@@ -28,7 +28,7 @@ export default function HomePage() {
             <div className="motion-stage-label"><span>THE KNOWLEDGE SERIES</span><span>01 — 03</span></div>
             <div className="motion-books">
               {products.map((product, index) => (
-                <Link href={"/boutique/" + product.slug} className={"motion-book motion-book-" + (index + 1)} key={product.id} aria-label={"Découvrir " + product.title}>
+                <Link href={"/produits/" + product.slug} className={"motion-book motion-book-" + (index + 1)} key={product.id} aria-label={"Découvrir " + product.title}>
                   <BookCover product={product} compact />
                 </Link>
               ))}
@@ -48,7 +48,7 @@ export default function HomePage() {
           {products.map((product,index)=>(
             <article className={"motion-collection-item motion-collection-item-"+(index+1)} key={product.id}>
               <div className="motion-collection-art"><span className="motion-collection-index">0{index+1} / VEYLAN EDITIONS</span><BookCover product={product}/><span className="motion-collection-orbit"/></div>
-              <div className="motion-collection-info"><p>VOLUME 0{index+1} · ÉDITION NUMÉRIQUE</p><h3>{product.title}</h3><span>{product.description}</span><div className="motion-collection-bottom"><strong>{new Intl.NumberFormat("fr-FR").format(product.price)} FCFA</strong><Link href={"/boutique/"+product.slug}>Découvrir le livre <ArrowUpRight size={16}/></Link></div></div>
+              <div className="motion-collection-info"><p>VOLUME 0{index+1} · ÉDITION NUMÉRIQUE</p><h3>{product.title}</h3><span>{product.description}</span><div className="motion-collection-bottom"><strong>{new Intl.NumberFormat("fr-FR").format(product.price)} FCFA</strong><Link href={"/produits/"+product.slug}>Découvrir le livre <ArrowUpRight size={16}/></Link></div></div>
             </article>
           ))}
         </div>
