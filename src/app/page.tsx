@@ -54,6 +54,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main className="motion-store">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeStructuredData).replace(/</g, "\\u003c") }} />
       <section className="motion-hero">
         <div className="motion-grid-bg" aria-hidden="true" />
         <div className="motion-glow motion-glow-one" aria-hidden="true" />
