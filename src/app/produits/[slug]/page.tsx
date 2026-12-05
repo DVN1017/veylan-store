@@ -66,5 +66,5 @@ export default async function ProductPage({ params }: Props) {
         <div className="product-detail-footnote"><span>VEYLAN STORE</span><span>LEARN · BUILD · GROW</span></div>
       </div>
     </div>
-  </section>;
+  </section></>;
 }
