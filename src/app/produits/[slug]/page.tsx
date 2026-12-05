@@ -5,18 +5,45 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Download, ShieldCheck, Sparkles 
 import { products, formatPrice } from "@/lib/products";
 import { BookCover } from "@/components/book-cover";
 
+const siteUrl = "https://veylan-store.vercel.app";
+
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return products.map((product) => ({ slug: product.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
-  return product ? { title: product.title, description: product.description } : {};
+  return product ? {
+    title: `${product.title} — Formation numérique`,
+    description: `${product.description} Découvrez le programme ${product.title} sur Veylan Store.`,
+    alternates: { canonical: `/produits/${product.slug}` },
+    openGraph: {
+      title: `${product.title} | Veylan Store`,
+      description: product.description,
+      url: `${siteUrl}/produits/${product.slug}`,
+      siteName: "Veylan Store",
+      locale: "fr_FR",
+      type: "website",
+    },
+  } : {};
 }
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
-  return <section className="container product-detail-page">
+  const productStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    category: product.category,
+    sku: product.id,
+    brand: { "@type": "Brand", name: "Veylan Store" },
+    url: `${siteUrl}/produits/${product.slug}`,
+    image: `${siteUrl}/opengraph-image`,
+  };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productStructuredData).replace(/</g, "\\u003c") }} />
+    <section className="container product-detail-page">
     <Link href="/boutique" className="product-back"><ArrowLeft size={15}/> Retour à la boutique</Link>
     <div className="product-detail-grid">
       <div className="product-detail-art">
@@ -39,5 +66,5 @@ export default async function ProductPage({ params }: Props) {
         <div className="product-detail-footnote"><span>VEYLAN STORE</span><span>LEARN · BUILD · GROW</span></div>
       </div>
     </div>
-  </section>;
+  </section></>;
 }

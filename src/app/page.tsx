@@ -1,65 +1,110 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, GraduationCap, Sparkles, Zap } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles, Zap } from "lucide-react";
+import { BookCover } from "@/components/book-cover";
 import { FeaturedOffers } from "@/components/featured-offers";
+import { products } from "@/lib/products";
 
-const categories = [
-  { n: "01", title: "Formations", sub: "Développez des compétences concrètes", href: "/boutique?type=Formation", tone: "acid", tag: "LEARN" },
-  { n: "02", title: "Intelligence artificielle", sub: "De zéro à vos premiers projets IA", href: "/categories#ia", tone: "blue", tag: "DISCOVER" },
-  { n: "03", title: "Coaching 1:1", sub: "Un accompagnement adapté à votre objectif", href: "/categories#coaching", tone: "violet", tag: "LEVEL UP" },
-  { n: "04", title: "Ebooks & guides", sub: "Des méthodes à lire et appliquer", href: "/boutique?type=Ebook", tone: "orange", tag: "READ" },
-  { n: "05", title: "Outils & templates", sub: "Des ressources pour passer à l'action", href: "/boutique?type=Outil", tone: "steel", tag: "CREATE" },
-];
+const siteUrl = "https://veylan-store.vercel.app";
+
+const storeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Veylan Store",
+      url: siteUrl,
+      description: "Boutique de formations et ressources numériques pour apprendre l’intelligence artificielle, développer son activité et créer du contenu.",
+      logo: `${siteUrl}/icon.png`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Veylan Store",
+      inLanguage: "fr-FR",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "Store",
+      "@id": `${siteUrl}/#store`,
+      name: "Veylan Store",
+      url: siteUrl,
+      description: "Formations et ressources numériques en intelligence artificielle, productivité, vente et création de contenu.",
+      currenciesAccepted: "XOF",
+      parentOrganization: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
+
+export const metadata = {
+  title: "Formations IA, productivité et business en ligne",
+  description: "Découvrez les formations numériques Veylan Store : maîtrisez l’intelligence artificielle, améliorez votre productivité, structurez vos ventes et créez du contenu.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Veylan Store — Formations IA, productivité et business",
+    description: "Des méthodes concrètes pour travailler avec l’IA, développer votre activité et créer du contenu.",
+    url: siteUrl,
+    siteName: "Veylan Store",
+    locale: "fr_FR",
+    type: "website",
+  },
+};
 
 export default function HomePage() {
-  return <>
-    <section className="premium-hero">
-      <div className="hero-grain" aria-hidden="true"/>
-      <div className="container premium-hero-grid">
-        <div className="premium-hero-copy">
-          <div className="eyebrow-pill"><span className="live-dot"/> LE SAVOIR QUI FAIT BOUGER LES CHOSES</div>
-          <h1>Apprenez.<br/><span>Créez.</span><br/><em>Allez plus loin.</em></h1>
-          <p className="premium-lead">Les bonnes ressources peuvent changer la suite. Découvrez des formations, ebooks et outils conçus pour transformer vos idées en actions concrètes.</p>
-          <div className="premium-hero-actions">
-            <Link href="/boutique" className="premium-button">Trouver ma prochaine ressource <ArrowUpRight size={18}/></Link>
-            <Link href="/a-propos" className="premium-text-link">L&apos;esprit Veylan <ArrowRight size={16}/></Link>
+  return (
+    <main className="motion-store">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeStructuredData).replace(/</g, "\\u003c") }} />
+      <section className="motion-hero">
+        <div className="motion-grid-bg" aria-hidden="true" />
+        <div className="motion-glow motion-glow-one" aria-hidden="true" />
+        <div className="motion-glow motion-glow-two" aria-hidden="true" />
+        <div className="container motion-hero-inner">
+          <div className="motion-copy">
+            <div className="motion-kicker"><span /> VEYLAN DIGITAL LIBRARY <span className="motion-kicker-year">VOL. 01 / 2026</span></div>
+            <p className="motion-overline">LE SAVOIR EST UN AVANTAGE.</p>
+            <h1>Tournez la page.<br /><em>Changez la suite.</em></h1>
+            <p className="motion-description">Des livres et des méthodes numériques pour mieux travailler avec l’IA, développer votre activité et donner vie à vos idées.</p>
+            <div className="motion-actions">
+              <Link href="/boutique" className="motion-primary">Explorer la collection <ArrowUpRight size={17} /></Link>
+              <a href="#collection" className="motion-secondary">Découvrir les livres <ArrowDown size={15} /></a>
+            </div>
+            <div className="motion-proof"><span><Zap size={14}/> Des méthodes concrètes</span><span><Sparkles size={14}/> Accès numérique</span></div>
           </div>
-          <div className="hero-micro-proof"><span><Check size={14}/> Des contenus utiles</span><span><Check size={14}/> À votre rythme</span><span><Check size={14}/> 100% numérique</span></div>
-        </div>
-        <div className="premium-visual" aria-label="Aperçu de ressources numériques Veylan">
-          <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
-          <div className="visual-index"><span>VEYLAN / LEARNING GOODS</span><span>ÉDITION 2026</span></div>
-          <div className="visual-stack">
-            <div className="visual-card visual-card-back"><span>WORKBOOK / 02</span><div className="back-lines"><i/><i/><i/><i/></div><b>BUILD<br/>YOUR<br/>NEXT.</b></div>
-            <div className="visual-card visual-card-front"><div className="cover-top"><span>V / ÉDITIONS</span><Sparkles size={17}/></div><div className="cover-art"><div className="cover-ring"/><div className="cover-disc"/></div><div className="cover-title"><small>LE GUIDE POUR PASSER À L&apos;ACTION</small><strong>Maîtriser<br/>le digital.</strong></div><div className="cover-foot"><span>APPRENDRE · CRÉER · ÉVOLUER</span><span>01</span></div></div>
+          <div className="motion-stage" aria-label="Les trois livres de la collection Veylan">
+            <div className="motion-stage-ring ring-one" /><div className="motion-stage-ring ring-two" />
+            <div className="motion-stage-label"><span>THE KNOWLEDGE SERIES</span><span>01 — 03</span></div>
+            <div className="motion-books">
+              {products.map((product, index) => (
+                <Link href={"/produits/" + product.slug} className={"motion-book motion-book-" + (index + 1)} key={product.id} aria-label={"Découvrir " + product.title}>
+                  <BookCover product={product} compact />
+                </Link>
+              ))}
+            </div>
+            <div className="motion-stage-caption"><span>01 / 03</span><b>Une nouvelle façon d&apos;apprendre.</b><span>VEYLAN ÉDITIONS</span></div>
           </div>
-          <div className="floating-label label-top"><span className="floating-icon"><GraduationCap size={17}/></span><span><b>Apprendre autrement</b><small>Le savoir devient action.</small></span></div>
-          <div className="floating-label label-bottom"><span className="floating-icon"><Zap size={17}/></span><span><b>Votre prochain déclic</b><small>Commence peut-être ici.</small></span><ArrowUpRight size={16}/></div>
-          <div className="visual-side-note">LEARN<br/>MAKE<br/>MATTER.</div>
         </div>
-      </div>
-      <div className="container hero-bottom premium-bottom"><span>01 — APPRENDRE AVEC INTENTION</span><span>02 — CRÉER AVEC MÉTHODE</span><span>03 — ÉVOLUER AVEC CONFIANCE</span><a href="#selection" aria-label="Défiler vers la sélection"><ArrowDown size={16}/></a></div>
-    </section>
+        <div className="container motion-hero-bottom"><span>APPRENDRE AVEC INTENTION</span><span>CRÉER AVEC MÉTHODE</span><span>ÉVOLUER AVEC CONFIANCE</span><a href="#collection" aria-label="Défiler vers la collection"><ArrowDown size={16}/></a></div>
+      </section>
 
-    <section className="container value-ribbon">
-      <div className="value-ribbon-intro"><span className="eyebrow">L&apos;EXPÉRIENCE VEYLAN</span><strong>Pas plus de contenu.<br/><em>Le bon contenu.</em></strong></div>
-      <div className="value-point"><span className="value-number">01</span><div><b>Clair dès le départ</b><small>Vous savez ce que vous allez apprendre.</small></div></div>
-      <div className="value-point"><span className="value-number">02</span><div><b>Conçu pour agir</b><small>Des idées à mettre en pratique.</small></div></div>
-      <div className="value-point"><span className="value-number">03</span><div><b>À votre rythme</b><small>Apprenez où et quand vous voulez.</small></div></div>
-    </section>
+      <section className="motion-intro" id="collection">
+        <div className="container motion-intro-grid">
+          <div><p className="motion-section-label">LA COLLECTION / 001—003</p><h2>Trois livres.<br/><em>Trois nouveaux horizons.</em></h2></div>
+          <p>Pas de théorie inutile ni de promesses miracles. Chaque ressource est pensée pour vous transmettre une méthode claire, que vous pouvez comprendre et appliquer à votre rythme.</p>
+        </div>
+        <div className="container motion-collection">
+          {products.map((product,index)=>(
+            <article className={"motion-collection-item motion-collection-item-"+(index+1)} key={product.id}>
+              <div className="motion-collection-art"><span className="motion-collection-index">0{index+1} / VEYLAN EDITIONS</span><BookCover product={product}/><span className="motion-collection-orbit"/></div>
+              <div className="motion-collection-info"><p>VOLUME 0{index+1} · ÉDITION NUMÉRIQUE</p><h3>{product.title}</h3><span>{product.description}</span><div className="motion-collection-bottom"><strong>{new Intl.NumberFormat("fr-FR").format(product.price)} FCFA</strong><Link href={"/produits/"+product.slug}>Découvrir le livre <ArrowUpRight size={16}/></Link></div></div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-    <section className="category-section">
-      <div className="container">
-        <div className="section-heading premium-section-heading"><div><p className="eyebrow">Explorez par univers</p><h2 className="section-title">Explorez tout ce que<br/><em>vous pouvez devenir.</em></h2></div><p className="section-aside">Formations, coaching individuel, intelligence artificielle, ebooks et outils : choisissez votre prochain terrain de progression.</p></div>
-        <div className="category-feature-grid premium-universe-grid">{categories.map((c)=><Link key={c.n} href={c.href} className={"category-feature universe-card "+c.tone}><div className="universe-card-top"><span className="category-feature-n">{c.n} / VEYLAN</span><span className="universe-tag">{c.tag}</span></div><span className="category-feature-arrow"><ArrowUpRight size={20}/></span><div className="universe-card-copy"><small>{c.sub}</small><h3>{c.title}</h3></div><span className="universe-card-watermark">{c.n}</span></Link>)}</div>
-      </div>
-    </section>
+      <FeaturedOffers />
 
-    <FeaturedOffers />
-
-
-
-    <section className="editorial-band"><div className="container editorial-band-grid"><div><p className="eyebrow !text-[#d9bd91]">La différence Veylan</p><h2>Le déclic ne suffit pas.<br/><em>Il faut passer à l&apos;action.</em></h2></div><div><p>Nous croyons aux contenus qui débloquent une situation, donnent une méthode et aident à construire quelque chose de concret. Pas aux promesses magiques. À la progression réelle.</p><Link href="/a-propos" className="editorial-link">Découvrir notre approche <ArrowUpRight size={17}/></Link></div></div><div className="editorial-watermark">MAKE IT<br/>HAPPEN.</div></section>
-
-    <section className="container final-cta premium-final"><div><p className="eyebrow">Votre prochaine étape commence ici</p><h2 className="section-title">Une idée en tête ?<br/><em>Faisons-la avancer.</em></h2><p className="final-cta-copy">Explorez les ressources et choisissez celle qui correspond à votre ambition du moment.</p></div><Link href="/boutique" className="premium-button">Explorer Veylan Store <ArrowUpRight size={18}/></Link></section>
-  </>;
+      <section className="motion-manifesto"><div className="container motion-manifesto-inner"><p className="motion-section-label">VEYLAN / NOTRE PHILOSOPHIE</p><h2>Lire pour comprendre.<br/><em>Apprendre pour construire.</em></h2><p>Votre prochaine idée mérite mieux qu&apos;un onglet oublié. Choisissez une ressource, avancez à votre rythme et transformez vos connaissances en actions.</p><Link href="/boutique" className="motion-primary">Trouver mon prochain livre <ArrowRight size={17}/></Link></div><span className="motion-manifesto-mark">V.</span></section>
+    </main>
+  );
 }

@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import Link from "next/link";
 import { ArrowLeft, ArrowDown, ArrowUpRight, Clock3, Sparkles, Target, BookOpenCheck, ShieldCheck, Check } from "lucide-react";
 import type { Offer } from "@/lib/offers";
