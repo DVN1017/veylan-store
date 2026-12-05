@@ -4,6 +4,53 @@ import { BookCover } from "@/components/book-cover";
 import { FeaturedOffers } from "@/components/featured-offers";
 import { products } from "@/lib/products";
 
+const siteUrl = "https://veylan-store.vercel.app";
+
+const storeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Veylan Store",
+      url: siteUrl,
+      description: "Boutique de formations et ressources numériques pour apprendre l’intelligence artificielle, développer son activité et créer du contenu.",
+      logo: `${siteUrl}/icon.png`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Veylan Store",
+      inLanguage: "fr-FR",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "Store",
+      "@id": `${siteUrl}/#store`,
+      name: "Veylan Store",
+      url: siteUrl,
+      description: "Formations et ressources numériques en intelligence artificielle, productivité, vente et création de contenu.",
+      currenciesAccepted: "XOF",
+      parentOrganization: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
+
+export const metadata = {
+  title: "Formations IA, productivité et business en ligne",
+  description: "Découvrez les formations numériques Veylan Store : maîtrisez l’intelligence artificielle, améliorez votre productivité, structurez vos ventes et créez du contenu.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Veylan Store — Formations IA, productivité et business",
+    description: "Des méthodes concrètes pour travailler avec l’IA, développer votre activité et créer du contenu.",
+    url: siteUrl,
+    siteName: "Veylan Store",
+    locale: "fr_FR",
+    type: "website",
+  },
+};
+
 export default function HomePage() {
   return (
     <main className="motion-store">
@@ -33,7 +80,7 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-            <div className="motion-stage-caption"><span>01 / 03</span><b>Une nouvelle façon d'apprendre.</b><span>VEYLAN ÉDITIONS</span></div>
+            <div className="motion-stage-caption"><span>01 / 03</span><b>Une nouvelle façon d&apos;apprendre.</b><span>VEYLAN ÉDITIONS</span></div>
           </div>
         </div>
         <div className="container motion-hero-bottom"><span>APPRENDRE AVEC INTENTION</span><span>CRÉER AVEC MÉTHODE</span><span>ÉVOLUER AVEC CONFIANCE</span><a href="#collection" aria-label="Défiler vers la collection"><ArrowDown size={16}/></a></div>
@@ -56,7 +103,7 @@ export default function HomePage() {
 
       <FeaturedOffers />
 
-      <section className="motion-manifesto"><div className="container motion-manifesto-inner"><p className="motion-section-label">VEYLAN / NOTRE PHILOSOPHIE</p><h2>Lire pour comprendre.<br/><em>Apprendre pour construire.</em></h2><p>Votre prochaine idée mérite mieux qu'un onglet oublié. Choisissez une ressource, avancez à votre rythme et transformez vos connaissances en actions.</p><Link href="/boutique" className="motion-primary">Trouver mon prochain livre <ArrowRight size={17}/></Link></div><span className="motion-manifesto-mark">V.</span></section>
+      <section className="motion-manifesto"><div className="container motion-manifesto-inner"><p className="motion-section-label">VEYLAN / NOTRE PHILOSOPHIE</p><h2>Lire pour comprendre.<br/><em>Apprendre pour construire.</em></h2><p>Votre prochaine idée mérite mieux qu&apos;un onglet oublié. Choisissez une ressource, avancez à votre rythme et transformez vos connaissances en actions.</p><Link href="/boutique" className="motion-primary">Trouver mon prochain livre <ArrowRight size={17}/></Link></div><span className="motion-manifesto-mark">V.</span></section>
     </main>
   );
 }
